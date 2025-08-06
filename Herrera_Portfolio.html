@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dylan Joshua Mhiles M. Herrera - Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      background: #121212;
+      min-height: 100vh;
+      color: #e0e0e0;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: #1f1f1f;
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      padding: 1rem 0;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2rem;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #8ab4f8;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #e0e0e0;
+      font-weight: 500;
+      transition: color 0.3s ease;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover {
+      color: #8ab4f8;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: #e0e0e0;
+      margin: 3px 0;
+      transition: 0.3s;
+    }
+
+    main {
+      margin-top: 80px;
+      padding: 2rem;
+    }
+
+    .section {
+      display: none;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+      background: #1e1e1e;
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+      margin-bottom: 2rem;
+    }
+
+    .section.active {
+      display: block;
+      animation: fadeIn 0.5s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section h1,
+    .section h2 {
+      color: #8ab4f8;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .section h2 {
+      font-size: 2rem;
+      border-bottom: 2px solid #8ab4f8;
+      padding-bottom: 0.5rem;
+    }
+
+    .hero-content {
+      text-align: center;
+      padding: 2rem 0;
+    }
+
+    .profile-img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      margin: 0 auto 2rem;
+      display: block;
+      border: 4px solid #8ab4f8;
+      box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    .intro {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      color: #bdbdbd;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .skill-item {
+      background: linear-gradient(135deg, #3a3a3a 0%, #2c2c2c 100%);
+      color: white;
+      padding: 1.5rem;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .skill-item i {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .about-card {
+      background: linear-gradient(135deg, #2a2a2a 0%, #1f1f1f 100%);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .about-card h3 {
+      color: #e0e0e0;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+
+    .values-list {
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .values-list li {
+      margin-bottom: 1rem;
+      padding: 0.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+    }
+
+    .values-list strong {
+      color: #8ab4f8;
+    }
+
+    .awards-grid {
+      display: grid;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .award-item {
+      background: linear-gradient(135deg, #3a3a3a 0%, #2c2c2c 100%);
+      padding: 2rem;
+      border-radius: 15px;
+      border-left: 5px solid #8ab4f8;
+    }
+
+    .award-item h3 {
+      color: #e0e0e0;
+    }
+
+    .award-year {
+      color: #8ab4f8;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .contact-form,
+    .social-section {
+      background: linear-gradient(135deg, #2d2d2d 0%, #1c1c1c 100%);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #e0e0e0;
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 8px;
+      background: #333;
+      color: #e0e0e0;
+      font-size: 1rem;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px #8ab4f8;
+    }
+
+    .submit-btn {
+      background: #8ab4f8;
+      color: #121212;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      background: #6ea3f2;
+      transform: translateY(-2px);
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .social-icons a {
+      display: inline-block;
+      width: 50px;
+      height: 50px;
+      background: #8ab4f8;
+      color: #121212;
+      text-align: center;
+      line-height: 50px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      background: #6ea3f2;
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: #aaaaaa;
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 80px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 80px);
+        background: #1f1f1f;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        padding-top: 2rem;
+        transition: left 0.3s ease;
+      }
+
+      .nav-links.active {
+        left: 0;
+      }
+
+      .nav-links li {
+        margin: 1rem 0;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(-45deg) translate(-5px, 6px);
+      }
+
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(45deg) translate(-5px, -6px);
+      }
+
+      .section {
+        margin: 1rem;
+        padding: 1rem;
+      }
+
+      .skills-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- Your body content is already good and doesn’t need changes -->
+<!-- Just keep everything else below the <style> tag unchanged -->
+<!-- Like the HTML structure, content, and scripts -->
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Dylan's Portfolio</div>
+            <ul class="nav-links" id="nav-links">
+                <li><a onclick="showSection('home')">Home</a></li>
+                <li><a onclick="showSection('about')">About</a></li>
+                <li><a onclick="showSection('awards')">Awards</a></li>
+                <li><a onclick="showSection('contact')">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero-content">
+                <h1>Welcome to My Portfolio</h1>
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Ccircle cx='75' cy='75' r='70' fill='%23667eea'/%3E%3Ctext x='75' y='85' text-anchor='middle' fill='white' font-size='60' font-family='Arial'%3EDH%3C/text%3E%3C/svg%3E" alt="Profile" class="profile-img">
+                <p class="intro">Hello! I'm <strong>Dylan Joshua Mhiles M. Herrera</strong>, a passionate intern, designer, and data enthusiast. Welcome to my personal space online!</p>
+                
+                <div class="about-card">
+                    <h3>About Me</h3>
+                    <p>I'm a 25-year-old student from University of Perpetual Help System, currently in an internship program. I am studying Computer Science with a specialization in Data Science.</p>
+                    <p>One of the reasons why I am in this course is because someone told me to "try harder even if it's too late".</p>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <i class="fas fa-code"></i>
+                        <h3>Front-End Development</h3>
+                        <p>React, HTML/CSS, Tailwind</p>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-server"></i>
+                        <h3>Back-End Logic</h3>
+                        <p>Node.js, Python, Flask</p>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-paint-brush"></i>
+                        <h3>UX/UI Design</h3>
+                        <p>Figma, wireframing, prototyping</p>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-rocket"></i>
+                        <h3>Quick Learner</h3>
+                        <p>Learning New Tech Fast</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <h1>About Me</h1>
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>My Story</h3>
+                    <p>Just a lost soul trying to find its own path from the unforgiving yet fulfilling journey that we call life.</p>
+                </div>
+
+                <div class="about-card">
+                    <h3>My Mission</h3>
+                    <p>I want to graduate and finish college.</p>
+                </div>
+
+                <div class="about-card">
+                    <h3>My Vision for the next 5 years</h3>
+                    <p>I want to get a job and be able to own a house.</p>
+                </div>
+            </div>
+
+            <div class="about-card" style="margin-top: 2rem;">
+                <h3>My Core Values</h3>
+                <ul class="values-list">
+                    <li><strong>Integrity</strong> – Always doing the right thing, even when no one is watching.</li>
+                    <li><strong>Respect</strong> – Treating others with kindness, fairness, and consideration.</li>
+                    <li><strong>Responsibility</strong> – Owning your actions and commitments.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Awards Section -->
+        <section id="awards" class="section">
+            <h1>Achievements & Awards</h1>
+            <div class="awards-grid">
+                <div class="award-item">
+                    <h3>Outstanding Web Developer Award</h3>
+                    <p class="award-year">Year: 2024</p>
+                    <p>Recognized by TechFest International for developing an innovative web-based portfolio with dynamic UI/UX features.</p>
+                </div>
+
+                <div class="award-item">
+                    <h3>Dean's List – Academic Excellence</h3>
+                    <p class="award-year">Year: 2023</p>
+                    <p>Achieved a GPA of 3.9/4.0 and was placed on the Dean's List for consistent academic performance throughout the year.</p>
+                </div>
+
+                <div class="award-item">
+                    <h3>First Place – Hackathon Challenge</h3>
+                    <p class="award-year">Year: 2022</p>
+                    <p>Led a 3-person team to develop a real-time parking space finder app during a 48-hour national hackathon.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <h1>Contact Me</h1>
+            <div class="contact-grid">
+                <div class="contact-form">
+                    <h3>Get in Touch</h3>
+                    <form onsubmit="handleSubmit(event)">
+                        <div class="form-group">
+                            <label for="name">Name:</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message:</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+
+                <div class="social-section">
+                    <h3>Connect with Me</h3>
+                    <p>Let's connect and collaborate! Find me on social media or reach out directly.</p>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="GitHub" target="_blank"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>&copy; 2025 Dylan Joshua Mhiles M. Herrera - All Rights Reserved</footer>
+
+    <script>
+        // Navigation functionality
+        function showSection(sectionName) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show selected section
+            const targetSection = document.getElementById(sectionName);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            // Close mobile menu if open
+            const navLinks = document.getElementById('nav-links');
+            const hamburger = document.getElementById('hamburger');
+            navLinks.classList.remove('active');
+            hamburger.classList.remove('active');
+        }
+
+        // Hamburger menu toggle
+        document.getElementById('hamburger').addEventListener('click', function() {
+            const navLinks = document.getElementById('nav-links');
+            const hamburger = document.getElementById('hamburger');
+            
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+
+        // Form submission handler
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            alert(`Thank you, ${name}! Your message has been received. I'll get back to you at ${email} soon.`);
+            
+            // Reset form
+            event.target.reset();
+        }
+
+        // Close mobile menu when clicking on nav links
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                const navLinks = document.getElementById('nav-links');
+                const hamburger = document.getElementById('hamburger');
+                navLinks.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+
+        // Smooth scrolling and section transitions
+        document.addEventListener('DOMContentLoaded', function() {
+            // Ensure home section is visible by default
+            showSection('home');
+        });
+    </script>
+</body>
+</html>
